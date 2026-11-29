@@ -18,9 +18,19 @@ document.addEventListener('DOMContentLoaded', () => {
      1. CUSTOM CURSOR WITH VELOCITY TRAILING
      ======================================================== */
   const cursor = document.getElementById('customCursor');
-  if (cursor) document.body.classList.add('has-custom-cursor');
-  const cursorDot = cursor?.querySelector('.cursor-dot');
-  const cursorRing = cursor?.querySelector('.cursor-ring');
+  const isMobileOrTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || (window.innerWidth <= 1024) || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+
+  if (isMobileOrTouch) {
+    if (cursor) {
+      cursor.style.display = 'none';
+      cursor.remove();
+    }
+  } else {
+    if (cursor) document.body.classList.add('has-custom-cursor');
+  }
+
+  const cursorDot = (!isMobileOrTouch && cursor) ? cursor.querySelector('.cursor-dot') : null;
+  const cursorRing = (!isMobileOrTouch && cursor) ? cursor.querySelector('.cursor-ring') : null;
 
   let mouseX = window.innerWidth / 2;
   let mouseY = window.innerHeight / 2;
