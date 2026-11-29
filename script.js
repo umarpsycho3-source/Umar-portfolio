@@ -124,7 +124,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function initHeroEntrance() {
     if (!window.gsap) return;
 
-    gsap.from('.hero-tag-badge', {
+    gsap.from('.hero-tag-simple, .hero-tag-badge', {
       opacity: 0,
       y: 20,
       duration: 0.8,

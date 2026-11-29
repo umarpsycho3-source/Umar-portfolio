@@ -7021,3 +7021,20 @@ section {
     cursor: auto !important;
   }
 }
+
+
+/* ==========================================================================
+   HIDE PRELOADER ON MOBILE (INSTANT PORTFOLIO OPEN)
+   ========================================================================== */
+@media (max-width: 1024px), (pointer: coarse), (hover: none) {
+  #preloader,
+  .preloader-overlay,
+  .preloader-content,
+  #irisCircle,
+  .iris-circle {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+}
