@@ -6998,3 +6998,26 @@ section {
     word-break: normal !important;
   }
 }
+
+
+/* ==========================================================================
+   HIDE CUSTOM CURSOR COMPLETELY ON MOBILE & TOUCH SCREENS
+   ========================================================================== */
+@media (max-width: 1024px), (pointer: coarse), (hover: none) {
+  #customCursor,
+  .custom-cursor,
+  .cursor-dot,
+  .cursor-ring {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  body.has-custom-cursor,
+  body.has-custom-cursor *,
+  html,
+  body {
+    cursor: auto !important;
+  }
+}
