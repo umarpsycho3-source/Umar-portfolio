@@ -1,5 +1,5 @@
 # robots.txt for Mohamed Umar Portfolio
-# https://umarportfolio-alpha.vercel.app/
+# https://umarportfolio-dev.vercel.app/
 
 User-agent: *
 Allow: /
@@ -14,4 +14,4 @@ Allow: /*.css
 Allow: /*.js
 
 # Sitemap location
-Sitemap: https://umarportfolio-alpha.vercel.app/sitemap.xml
+Sitemap: https://umarportfolio-dev.vercel.app/sitemap.xml

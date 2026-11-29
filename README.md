@@ -8,7 +8,7 @@
 ## Overview
 This repository contains the source code, design systems, interactive prototypes, and case studies for the official portfolio of **Mohamed Umar**.
 
-- **Live URL**: [https://scentory-lk.vercel.app/](https://scentory-lk.vercel.app/)
+- **Live URL**: [https://umarportfolio-dev.vercel.app/](https://umarportfolio-dev.vercel.app/)
 - **Tech Stack**: HTML5, CSS3, Modern JavaScript (ES6+), GSAP, Lucide Icons, Schema.org Structured Data
 - **Key Features**:
   - 60fps kinetic motion & interactive custom cursor
