@@ -5925,15 +5925,40 @@ section {
   }
 
   .email-copy-pill {
-    width: 100% !important;
-    max-width: 100% !important;
+    width: auto !important;
+    max-width: min(340px, 92vw) !important;
+    margin: 0 auto 20px !important;
+    padding: 6px 8px 6px 20px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 14px !important;
     box-sizing: border-box !important;
-    padding: 12px 14px !important;
+    border-radius: 9999px !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
   }
 
   .email-text {
-    font-size: 12.5px !important;
-    word-break: break-all !important;
+    font-family: var(--font-mono) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: #ffffff !important;
+    letter-spacing: 0.3px !important;
+    white-space: nowrap !important;
+  }
+
+  .copy-btn {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    border-radius: 50% !important;
+    background: var(--accent-red) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
   }
 
   .footer-watermark-wrap {
@@ -7036,5 +7061,53 @@ section {
     visibility: hidden !important;
     opacity: 0 !important;
     pointer-events: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   PERFECTED MOBILE EMAIL PILL ALIGNMENT
+   ========================================================================== */
+@media (max-width: 768px) {
+  .email-copy-pill {
+    width: auto !important;
+    max-width: min(340px, 92vw) !important;
+    margin: 0 auto 20px !important;
+    padding: 6px 8px 6px 20px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 14px !important;
+    box-sizing: border-box !important;
+    border-radius: 9999px !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+  }
+
+  .email-text {
+    font-family: var(--font-mono) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: #ffffff !important;
+    letter-spacing: 0.3px !important;
+    white-space: nowrap !important;
+  }
+
+  .copy-btn {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    border-radius: 50% !important;
+    background: var(--accent-red) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+  }
+
+  .copy-toast {
+    margin: 0 auto 20px !important;
+    text-align: center !important;
   }
 }
