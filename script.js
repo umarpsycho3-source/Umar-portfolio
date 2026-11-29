@@ -66,26 +66,44 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ========================================================
-     2. PRELOADER & IRIS EXPANSION TRANSITION (Scene 1)
+     2. PRELOADER & IRIS EXPANSION TRANSITION (Scene 1 - DESKTOP ONLY)
      ======================================================== */
   const preloader = document.getElementById('preloader');
   const loadingBarFill = document.getElementById('loadingBarFill');
   const loadingPercent = document.getElementById('loadingPercent');
   const irisCircle = document.getElementById('irisCircle');
 
-  let progress = 0;
-  const loadInterval = setInterval(() => {
-    progress += Math.floor(Math.random() * 8) + 4;
-    if (progress > 100) progress = 100;
-    
-    if (loadingBarFill) loadingBarFill.style.width = `${progress}%`;
-    if (loadingPercent) loadingPercent.textContent = `${progress}%`;
+  // Check if mobile or touch screen -> skip preloader completely for instant load
+  const isMobileScreen = (window.innerWidth <= 1024) || ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
 
-    if (progress === 100) {
-      clearInterval(loadInterval);
-      setTimeout(launchIrisReveal, 200);
+  if (isMobileScreen) {
+    if (preloader) {
+      preloader.style.display = 'none';
+      preloader.remove();
     }
-  }, 40);
+    if (irisCircle) irisCircle.remove();
+    // Directly initialize hero section on mobile without waiting
+    setTimeout(() => {
+      if (typeof initHeroEntrance === 'function') {
+        initHeroEntrance();
+      }
+    }, 50);
+  } else {
+    // Desktop loading sequence
+    let progress = 0;
+    const loadInterval = setInterval(() => {
+      progress += Math.floor(Math.random() * 8) + 4;
+      if (progress > 100) progress = 100;
+      
+      if (loadingBarFill) loadingBarFill.style.width = `${progress}%`;
+      if (loadingPercent) loadingPercent.textContent = `${progress}%`;
+
+      if (progress === 100) {
+        clearInterval(loadInterval);
+        setTimeout(launchIrisReveal, 200);
+      }
+    }, 40);
+  }
 
   function launchIrisReveal() {
     if (!window.gsap) {
