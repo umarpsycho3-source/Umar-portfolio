@@ -1,0 +1,18 @@
+# Temporary build and helper scripts
+*.py
+*.pyc
+__pycache__/
+*.js.bak
+check_syntax.js
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE & Editor folders
+.vscode/
+.idea/
+
+# Local logs
+*.log

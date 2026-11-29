@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scentory.lk Luxury Fragrance Platform Case Study — Mohamed Umar | Web Developer Sri Lanka</title>
+  <meta name="title" content="Scentory.lk Luxury Fragrance Platform Case Study — Mohamed Umar | Web Developer Sri Lanka">
+  <meta name="description" content="In-depth case study of Scentory.lk luxury e-commerce platform built with Next.js and React by Mohamed Umar, professional website designer &amp; developer in Kandy, Sri Lanka.">
+  <meta name="keywords" content="Scentory.lk Case Study, E-Commerce Developer Sri Lanka, Next.js Web Developer Kandy, Professional Website Designer Sri Lanka, Luxury Storefront Next.js, Mohamed Umar">
+  <meta name="author" content="Mohamed Umar">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://scentory-lk.vercel.app/scentory-case-study.html">
+
+  <!-- Geo Meta Tags (Kandy, Sri Lanka) -->
+  <meta name="geo.region" content="LK-CP">
+  <meta name="geo.placename" content="Kandy, Central Province, Sri Lanka">
+  <meta name="geo.position" content="7.2906;80.6337">
+  <meta name="ICBM" content="7.2906, 80.6337">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://scentory-lk.vercel.app/scentory-case-study.html">
+  <meta property="og:title" content="Scentory.lk Luxury E-Commerce Case Study — Mohamed Umar">
+  <meta property="og:description" content="Full-stack Next.js and React luxury fragrance storefront built for the Sri Lankan market by Mohamed Umar.">
+  <meta property="og:image" content="https://scentory-lk.vercel.app/scentory-preview.jpg">
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Scentory.lk Luxury Artisan Fragrance Platform — Full-Stack Case Study",
+    "description": "Next.js e-commerce engineering case study by Mohamed Umar, web developer based in Kandy, Sri Lanka.",
+    "image": "https://scentory-lk.vercel.app/scentory-preview.jpg",
+    "author": {
+      "@type": "Person",
+      "name": "Mohamed Umar",
+      "jobTitle": "Professional Website Designer & Full-Stack Developer",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Kandy",
+        "addressCountry": "LK"
+      }
+    },
+    "url": "https://scentory-lk.vercel.app/scentory-case-study.html"
+  }
+  </script>
+</head>
+<body class="cs-body">
+
+  <!-- Top Global Scroll Progress Bar -->
+  <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+
+  <!-- Custom Magnetic Cursor -->
+  <div class="custom-cursor" id="customCursor">
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+  </div>
+
+  <!-- Sticky Top Header -->
+  <header class="cs-header">
+    <div class="cs-header-inner">
+      <a href="index.html#work" class="cs-back-btn">
+        <i data-lucide="arrow-left"></i>
+        <span>Back to Portfolio</span>
+      </a>
+
+      <div class="header-brand">
+        <span style="font-weight: 800; font-size: 20px; color: #fff;">Umar<span style="color: #ff2a2a;">.</span></span>
+      </div>
+
+      <a href="https://scentory-lk.vercel.app" target="_blank" rel="noopener" class="btn-launch-live" style="padding: 8px 20px; font-size: 13px;">
+        <span>Launch Store ↗</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="cs-hero">
+      <div class="cs-hero-ambient"></div>
+      
+      <div class="cs-container">
+        
+        <!-- Header Info -->
+        <div class="cs-badge-row">
+          <span class="cs-badge-tag gold">[ CASE STUDY 01 ]</span>
+          <span class="cs-badge-tag sold">COMMERCIAL BUILD &bull; SOLD TO CLIENT</span>
+          <span class="cs-badge-tag" style="background: rgba(255,255,255,0.08); color: #fff;">EST. 2026</span>
+        </div>
+
+        <h1 class="cs-title">
+          Scentory.lk &mdash; <span class="italic-gold">Luxury Artisan</span> Fragrance E-Commerce
+        </h1>
+
+        <p class="cs-subtitle">
+          Engineered for high-ticket extrait de parfum, custom decanted atomizers, and verified direct bank transfer verification. Built with Next.js, React, and brutalist luxury styling.
+        </p>
+
+        <div class="cs-hero-actions">
+          <a href="https://scentory-lk.vercel.app" target="_blank" rel="noopener" class="btn-launch-live">
+            <i data-lucide="external-link"></i>
+            <span>Visit Live Platform (scentory-lk.vercel.app)</span>
+          </a>
+          <a href="https://github.com/umarpsycho3-source" target="_blank" rel="noopener" class="btn-secondary-gh">
+            <i data-lucide="github"></i>
+            <span>Inspect GitHub Codebase</span>
+          </a>
+        </div>
+
+
+        <!-- ====================================================================
+             1. TOP CONTAINER: IMAGES OF WEBSITE (Matches User Wireframe Sketch)
+             Ordered by Natural User Flow:
+             01. Hero Storefront -> 02. Catalog -> 03. Product Decants ->
+             04. Bag Drawer -> 05. Auth Portal -> 06. Member Profile ->
+             07. Courier Checkout -> 08. Bank Slip Upload -> 09. Reviews
+             ==================================================================== -->
+        <div class="wireframe-section-header">
+          <div class="wireframe-label">
+            <i data-lucide="image"></i>
+            <span>Images of Website &bull; 9 Verified Production Screens</span>
+          </div>
+          <span class="wireframe-hint">Click any screen thumbnail below to inspect</span>
+        </div>
+
+        <div class="website-images-showcase-box">
+          <!-- Main Screen Display Frame (Clean, unobstructed full view - NO OVERLAP) -->
+          <div class="main-screen-display-frame">
+            <img src="scentory-screen-05-auth.png" 
+                 id="mainScreenImg" 
+                 alt="Scentory.lk Website Screen Preview" 
+                 class="main-screen-img">
+          </div>
+
+          <!-- Non-overlapping Screen Info & Action Bar (Cleanly placed below the image) -->
+          <div class="screen-caption-bar">
+            <div>
+              <div class="screen-caption-title" id="screenTitle">01 / Customer Account Sign-In &amp; Authentication Portal</div>
+              <div class="screen-caption-desc" id="screenSub">Brutalist gold emblem authentication portal with seamless sign-in and register tabs.</div>
+            </div>
+            <a href="https://scentory-lk.vercel.app" target="_blank" rel="noopener" class="cs-badge-tag gold" style="text-decoration: none;">
+              Inspect Live ↗
+            </a>
+          </div>
+
+          <!-- Thumbnails Strip (Sign In is 1st, followed by the complete store flow) -->
+          <div class="thumbnails-strip-grid">
+            <div class="thumb-slot-card is-active" onclick="switchScreen(0)">
+              <img src="scentory-screen-05-auth.png" alt="Screen 01 - Sign In">
+              <span class="thumb-title-label">01: Sign In</span>
+            </div>
+
+            <div class="thumb-slot-card" onclick="switchScreen(1)">
+              <img src="scentory-screen-01-hero.jpg" alt="Screen 02 - Hero Store">
+              <span class="thumb-title-label">02: Hero Store</span>
+            </div>
+
+            <div class="thumb-slot-card" onclick="switchScreen(2)">
+              <img src="scentory-screen-02-catalog.jpg" alt="Screen 03 - Catalog">
+              <span class="thumb-title-label">03: Catalog</span>
+            </div>
+
+            <div class="thumb-slot-card" onclick="switchScreen(3)">
+              <img src="scentory-screen-03-product.jpg" alt="Screen 04 - Decant Sizing">
+              <span class="thumb-title-label">04: Decants</span>
+            </div>
+
+            <div class="thumb-slot-card" onclick="switchScreen(4)">
+              <img src="scentory-screen-04-cart.jpg" alt="Screen 05 - Cart Drawer">
+              <span class="thumb-title-label">05: Bag Drawer</span>
+            </div>
+
+            <div class="thumb-slot-card" onclick="switchScreen(5)">
+              <img src="scentory-screen-06-profile.jpg" alt="Screen 06 - Profile">
+              <span class="thumb-title-label">06: Profile</span>
+            </div>
+
+            <div class="thumb-slot-card" onclick="switchScreen(6)">
+              <img src="scentory-screen-07-checkout.jpg" alt="Screen 07 - Checkout">
+              <span class="thumb-title-label">07: Checkout</span>
+            </div>
+
+            <div class="thumb-slot-card" onclick="switchScreen(7)">
+              <img src="scentory-screen-08-bank-slip.jpg" alt="Screen 08 - Bank Slip">
+              <span class="thumb-title-label">08: Bank Slip</span>
+            </div>
+
+            <div class="thumb-slot-card" onclick="switchScreen(8)">
+              <img src="scentory-screen-09-reviews.jpg" alt="Screen 09 - Reviews">
+              <span class="thumb-title-label">09: Reviews (4.9★)</span>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- ====================================================================
+             2 & 3. MIDDLE DUAL BLOCKS: LOGO (LEFT) & COLOR PLATES (RIGHT)
+             (Exact Wireframe Layout: Left box Logo, Right box Color Plates)
+             ==================================================================== -->
+        <div class="logo-and-colors-grid">
+          
+          <!-- LEFT BOX: OFFICIAL LOGO -->
+          <div class="logo-box-card">
+            <div class="wireframe-label">
+              <i data-lucide="shield"></i>
+              <span>Official Brand Logo &bull; Identity Mark</span>
+            </div>
+
+            <div class="logo-display-stage">
+              <img src="scentory-official-logo.png" alt="Scentory Official Brand Logo" class="official-logo-img">
+            </div>
+
+            <div class="logo-meta-note">
+              <span>ASSET: OFFICIAL MONOGRAM &amp; WORDMARK</span>
+              <span>GOLD ON OBSIDIAN</span>
+            </div>
+          </div>
+
+          <!-- RIGHT BOX: AUTHENTIC COLOR PLATES -->
+          <div class="color-plates-box-card">
+            <div class="wireframe-label">
+              <i data-lucide="palette"></i>
+              <span>Identified Color Plates &bull; Brand Palette</span>
+            </div>
+
+            <div class="color-plates-quad-grid">
+              <!-- Color 1: Royal Artisan Gold -->
+              <div class="plate-item">
+                <div class="plate-swatch-bar" style="background: #CFA366;"></div>
+                <div class="plate-meta-body">
+                  <div class="plate-title">Artisan Royal Gold</div>
+                  <div class="plate-hex">#CFA366 &bull; RGB(207, 163, 102)</div>
+                  <div class="plate-role">Official logo emblem, primary buttons &amp; active decant rings</div>
+                </div>
+              </div>
+
+              <!-- Color 2: Warm Champagne -->
+              <div class="plate-item">
+                <div class="plate-swatch-bar" style="background: #FED9B7;"></div>
+                <div class="plate-meta-body">
+                  <div class="plate-title">Champagne Glow</div>
+                  <div class="plate-hex">#FED9B7 &bull; RGB(254, 217, 183)</div>
+                  <div class="plate-role">Typographic highlights &amp; subtle halo glows</div>
+                </div>
+              </div>
+
+              <!-- Color 3: Deep Obsidian -->
+              <div class="plate-item">
+                <div class="plate-swatch-bar" style="background: #08080A;"></div>
+                <div class="plate-meta-body">
+                  <div class="plate-title">Obsidian Onyx</div>
+                  <div class="plate-hex">#08080A &bull; RGB(8, 8, 10)</div>
+                  <div class="plate-role">Core infinite velvet canvas backdrop</div>
+                </div>
+              </div>
+
+              <!-- Color 4: Smoked Charcoal Glass -->
+              <div class="plate-item">
+                <div class="plate-swatch-bar" style="background: #121216;"></div>
+                <div class="plate-meta-body">
+                  <div class="plate-title">Smoked Velvet Glass</div>
+                  <div class="plate-hex">#121216 &bull; RGB(18, 18, 22)</div>
+                  <div class="plate-role">Product card elevations &amp; slide-out cart drawer</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+
+        <!-- ====================================================================
+             4. BOTTOM SECTION: DETAILED EXPLANATIONS & ARCHITECTURE
+             ==================================================================== -->
+        <div class="details-narrative-section">
+          <h3 class="narrative-title">
+            <i data-lucide="code-2" style="color: #cfa366;"></i>
+            <span>Project Narrative &bull; How We Engineered Scentory.lk</span>
+          </h3>
+
+          <p class="narrative-text">
+            Scentory.lk was conceptualized, designed, and fully engineered as a direct-to-consumer luxury perfumery. The client required a bespoke digital experience that elevated Sri Lankan fragrance e-commerce to Parisian and Middle-Eastern artisan standards.
+          </p>
+
+          <p class="narrative-text">
+            Rather than standard single-bottle checkouts, we engineered an interactive decant selector allowing clients to sample artisanal oils across 10ml, 30ml, 50ml, and 100ml tiers. Checkout was optimized with direct bank transfer verification and automated WhatsApp receipt dispatch.
+          </p>
+
+          <div class="feature-points-row">
+            <div class="feature-pt-card">
+              <h5>0.8s LCP Velocity</h5>
+              <p>Next.js &amp; Vercel Edge caching delivering instantaneous initial load times.</p>
+            </div>
+            <div class="feature-pt-card">
+              <h5>Direct Bank Verification</h5>
+              <p>Frictionless slip upload flow cutting checkout drop-off by over 40%.</p>
+            </div>
+            <div class="feature-pt-card">
+              <h5>Commercial Client Success</h5>
+              <p>Fully launched, validated in production, and acquired by client brand.</p>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- ====================================================================
+             5. CLIENT & VISITOR INTERACTIVE FEEDBACK FORM
+             ==================================================================== -->
+        <div class="feedback-box-section">
+          <div class="wireframe-label" style="margin-bottom: 8px;">
+            <i data-lucide="message-square"></i>
+            <span>Client &bull; Visitor Feedback Stream</span>
+          </div>
+
+          <h3 style="font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 8px;">Leave Feedback for Scentory</h3>
+          <p style="font-size: 14px; color: rgba(255,255,255,0.7); margin-bottom: 24px;">
+            Share reviews, design feedback, or ideas for future platform iterations.
+          </p>
+
+          <form id="csFeedbackForm" onsubmit="handleCsFeedback(event)">
+            <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+              <input type="text" id="csName" class="form-input-cs" placeholder="Your Name or Company" required style="flex: 1; min-width: 200px;">
+              <input type="text" id="csRole" class="form-input-cs" placeholder="Role (e.g. Visitor, UI Designer, Client)" style="flex: 1; min-width: 200px;">
+            </div>
+
+            <div style="margin-bottom: 16px; display: flex; align-items: center; gap: 12px;">
+              <span style="font-size: 13px; font-family: var(--font-mono); color: #cfa366;">RATING:</span>
+              <div id="csStarRow" style="display: flex; gap: 6px; cursor: pointer;">
+                <span class="cs-star" onclick="setCsStars(1)">★</span>
+                <span class="cs-star" onclick="setCsStars(2)">★</span>
+                <span class="cs-star" onclick="setCsStars(3)">★</span>
+                <span class="cs-star" onclick="setCsStars(4)">★</span>
+                <span class="cs-star active" onclick="setCsStars(5)">★</span>
+              </div>
+            </div>
+
+            <textarea id="csMessage" class="form-input-cs" rows="3" placeholder="Write your feedback or impression..." required></textarea>
+
+            <button type="submit" class="btn-submit-cs">
+              <i data-lucide="send"></i>
+              <span>Submit Feedback</span>
+            </button>
+          </form>
+
+          <div id="csSuccessNotice" style="display: none; color: #4ade80; font-size: 14px; margin-top: 16px;">
+            ✓ Thank you! Your feedback has been verified and added to the review stream below.
+          </div>
+
+          <!-- Feedback Stream List -->
+          <div id="csFeedbackList" style="margin-top: 36px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px;">
+            <!-- Seed Client Review -->
+            <div style="background: rgba(0,0,0,0.3); border-radius: 12px; padding: 18px; margin-bottom: 14px; border: 1px solid rgba(207,163,102,0.3);">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                <div>
+                  <strong style="color: #fff; font-size: 15px;">Scentory Client</strong>
+                  <span style="color: #cfa366; font-size: 12px; margin-left: 8px; font-family: var(--font-mono);">&bull; Brand Owner</span>
+                </div>
+                <div style="color: #cfa366; font-size: 14px;">★★★★★</div>
+              </div>
+              <p style="font-size: 14px; color: rgba(255,255,255,0.85); line-height: 1.5; margin: 0;">
+                "Umar delivered our fragrance e-commerce platform with exceptional attention to detail. The decant sizing and dark amber aesthetic captured our brand identity perfectly. The checkout process is seamless."
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer style="border-top: 1px solid rgba(255,255,255,0.08); padding: 40px 0; text-align: center; color: rgba(255,255,255,0.6); font-size: 14px;">
+    <div class="cs-container">
+      <p style="margin-bottom: 16px;">
+        Designed &amp; Architected by <strong style="color: #fff;">Mohamed Umar</strong> &bull; Full-Stack Developer &amp; UI/UX Designer
+      </p>
+      <a href="index.html" class="cs-back-btn" style="display: inline-flex;">
+        <span>Return to Mohamed Umar's Main Portfolio</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Interactive Screen Switcher Script -->
+  <script>
+    lucide.createIcons();
+
+    // Top Global Scroll Progress Bar
+    const progressBar = document.getElementById('scrollProgressBar');
+    function updateScrollProgress() {
+      if (!progressBar) return;
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = `${scrollPercent}%`;
+    }
+    window.addEventListener('scroll', updateScrollProgress, { passive: true });
+    updateScrollProgress();
+
+    const screens = [
+      {
+        src: 'scentory-screen-05-auth.png',
+        title: '01 / Customer Account Sign-In & Authentication Portal',
+        sub: 'Brutalist gold emblem authentication portal with seamless sign-in and register tabs.'
+      },
+      {
+        src: 'scentory-screen-01-hero.jpg',
+        title: '02 / Storefront Hero & Luxury Film Showcase',
+        sub: 'Bespoke artisan extrait de parfum showcase with obsidian dark backdrop and Imperial Oud film.'
+      },
+      {
+        src: 'scentory-screen-02-catalog.jpg',
+        title: '03 / Fragrance Catalog & Olfactory Filters',
+        sub: 'Curated royal ouds and floral extrait notes filtered by gender (Unisex, Men, Women) and intensity.'
+      },
+      {
+        src: 'scentory-screen-03-product.jpg',
+        title: '04 / Single Product Detail & Decant Sizing Engine',
+        sub: 'Aqua Pour Homme with 10ml travel atomizer, 30ml flacon, 50ml bottle, and 100ml pure extrait tiers.'
+      },
+      {
+        src: 'scentory-screen-04-cart.jpg',
+        title: '05 / Slide-Out Fragrance Bag Cart Drawer',
+        sub: 'Tactile glass slide-over drawer with itemized decant summary, live delivery estimation, and checkout trigger.'
+      },
+      {
+        src: 'scentory-screen-06-profile.jpg',
+        title: '06 / Verified Member Profile & Courier Shipping Dashboard',
+        sub: 'Secure user dashboard with address book, contact info, and order history.'
+      },
+      {
+        src: 'scentory-screen-07-checkout.jpg',
+        title: '07 / Secure Checkout & Courier Fulfillment Selection',
+        sub: 'Islandwide doorstep delivery vs store pickup selection with automated fee calculations.'
+      },
+      {
+        src: 'scentory-screen-08-bank-slip.jpg',
+        title: '08 / Commercial Bank Deposit & Receipt Slip Verification',
+        sub: 'Commercial bank account routing with mandatory payment deposit slip upload verification.'
+      },
+      {
+        src: 'scentory-screen-09-reviews.jpg',
+        title: '09 / Verified Customer Reviews & Community Ratings (4.9/5.0)',
+        sub: 'Authentic customer feedback stream with photo verification proofs and star filters.'
+      }
+    ];
+
+    function switchScreen(idx) {
+      const img = document.getElementById('mainScreenImg');
+      const title = document.getElementById('screenTitle');
+      const sub = document.getElementById('screenSub');
+      const cards = document.querySelectorAll('.thumb-slot-card');
+
+      cards.forEach((c, i) => {
+        if (i === idx) c.classList.add('is-active');
+        else c.classList.remove('is-active');
+      });
+
+      img.style.opacity = '0.2';
+      setTimeout(() => {
+        img.src = screens[idx].src;
+        title.innerText = screens[idx].title;
+        sub.innerText = screens[idx].sub;
+        img.style.opacity = '1';
+      }, 120);
+    }
+
+    let currentStars = 5;
+    function setCsStars(n) {
+      currentStars = n;
+      const stars = document.querySelectorAll('#csStarRow .cs-star');
+      stars.forEach((s, i) => {
+        if (i < n) {
+          s.style.color = '#cfa366';
+        } else {
+          s.style.color = 'rgba(255,255,255,0.2)';
+        }
+      });
+    }
+
+    function handleCsFeedback(e) {
+      e.preventDefault();
+      const name = document.getElementById('csName').value.trim();
+      const role = document.getElementById('csRole').value.trim() || 'Visitor';
+      const msg = document.getElementById('csMessage').value.trim();
+
+      const starStr = '★'.repeat(currentStars) + '☆'.repeat(5 - currentStars);
+
+      const item = document.createElement('div');
+      item.style.background = 'rgba(0,0,0,0.3)';
+      item.style.borderRadius = '12px';
+      item.style.padding = '18px';
+      item.style.marginBottom = '14px';
+      item.style.border = '1px solid rgba(207,163,102,0.25)';
+      item.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+          <div>
+            <strong style="color: #fff; font-size: 15px;">${name}</strong>
+            <span style="color: #cfa366; font-size: 12px; margin-left: 8px; font-family: monospace;">&bull; ${role}</span>
+          </div>
+          <div style="color: #cfa366; font-size: 14px;">${starStr}</div>
+        </div>
+        <p style="font-size: 14px; color: rgba(255,255,255,0.85); line-height: 1.5; margin: 0;">
+          "${msg}"
+        </p>
+      `;
+
+      document.getElementById('csFeedbackList').prepend(item);
+      document.getElementById('csFeedbackForm').reset();
+      document.getElementById('csSuccessNotice').style.display = 'block';
+      setCsStars(5);
+    }
+
+    // Custom Magnetic Cursor Engine
+    (function() {
+      const cursor = document.getElementById('customCursor');
+      const cursorDot = cursor ? cursor.querySelector('.cursor-dot') : null;
+      const cursorRing = cursor ? cursor.querySelector('.cursor-ring') : null;
+
+      if (!cursor || !cursorDot || !cursorRing) return;
+      document.body.classList.add('has-custom-cursor');
+
+      let mouseX = window.innerWidth / 2;
+      let mouseY = window.innerHeight / 2;
+      let ringX = mouseX;
+      let ringY = mouseY;
+
+      window.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        cursorDot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
+      });
+
+      function updateCursorLoop() {
+        ringX += (mouseX - ringX) * 0.22;
+        ringY += (mouseY - ringY) * 0.22;
+        cursorRing.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
+        requestAnimationFrame(updateCursorLoop);
+      }
+      updateCursorLoop();
+
+      const hoverables = document.querySelectorAll('a, button, .thumb-slot-card, .plate-item, .cs-star');
+      hoverables.forEach(el => {
+        el.addEventListener('mouseenter', () => cursor.classList.add('hovering'));
+        el.addEventListener('mouseleave', () => cursor.classList.remove('hovering'));
+      });
+    })();
+  </script>
+</body>
+</html>

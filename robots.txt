@@ -1,0 +1,17 @@
+# robots.txt for Mohamed Umar Portfolio
+# https://scentory-lk.vercel.app/
+
+User-agent: *
+Allow: /
+Allow: /index.html
+Allow: /spacer-design-case-study.html
+Allow: /figma-design-case-study.html
+Allow: /scentory-case-study.html
+Allow: /*.jpg
+Allow: /*.png
+Allow: /*.svg
+Allow: /*.css
+Allow: /*.js
+
+# Sitemap location
+Sitemap: https://scentory-lk.vercel.app/sitemap.xml
