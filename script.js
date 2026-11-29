@@ -1042,59 +1042,62 @@ document.addEventListener('keydown', (e) => {
 
 
 /* ========================================================
-   15. 3D SIDED-WISE PROJECT CAROUSEL CONTROLLER
+   15. 3D SIDED-WISE PROJECT CAROUSEL CONTROLLER (4 PROJECTS)
    ======================================================== */
-let activeProjectIndex = 1; // Default to Center card (Spacer Cloud)
-const totalProjects = 3;
+let activeProjectIndex = 1; // Default to Center card (Tactile POS System)
+
+function getTotalProjects() {
+  const cards = document.querySelectorAll('.sided-project-card');
+  return cards.length || 4;
+}
 
 function updateProjectCarouselUI() {
   const cards = document.querySelectorAll('.sided-project-card');
   const dots = document.querySelectorAll('.sided-dot');
   if (!cards.length) return;
+  const total = cards.length;
+
+  // Active indices: center, left neighbor, right neighbor
+  const leftIdx = (activeProjectIndex - 1 + total) % total;
+  const rightIdx = (activeProjectIndex + 1) % total;
 
   cards.forEach((card, idx) => {
-    // Clear previous position classes
-    card.classList.remove('is-center', 'is-left', 'is-right');
+    // Clear all positioning and hidden classes
+    card.classList.remove('is-center', 'is-left', 'is-right', 'is-hidden');
 
-    // Calculate relative offset wrapped in range
-    const diff = (idx - activeProjectIndex + totalProjects) % totalProjects;
-
-    if (diff === 0) {
-      card.classList.add('is-center');
-      card.setAttribute('aria-hidden', 'false');
-    } else if (diff === 1 || (totalProjects === 3 && diff === 2 && activeProjectIndex === 2 && idx === 1)) {
-      // Logic for right card
-      card.classList.add('is-right');
-      card.setAttribute('aria-hidden', 'true');
-    } else {
-      // Logic for left card
-      card.classList.add('is-left');
-      card.setAttribute('aria-hidden', 'true');
-    }
-  });
-
-  // Explicit placement for exactly 3 cards:
-  // idx == activeProjectIndex -> is-center
-  // (activeProjectIndex - 1 + 3) % 3 -> is-left
-  // (activeProjectIndex + 1) % 3 -> is-right
-  const leftIdx = (activeProjectIndex - 1 + totalProjects) % totalProjects;
-  const rightIdx = (activeProjectIndex + 1) % totalProjects;
-
-  cards.forEach((card, idx) => {
-    card.classList.remove('is-center', 'is-left', 'is-right');
     if (idx === activeProjectIndex) {
       card.classList.add('is-center');
       card.setAttribute('aria-hidden', 'false');
+      card.style.display = 'block';
+      card.style.visibility = 'visible';
+      card.style.opacity = '1';
+      card.style.pointerEvents = 'auto';
     } else if (idx === leftIdx) {
       card.classList.add('is-left');
       card.setAttribute('aria-hidden', 'true');
+      card.style.display = 'block';
+      card.style.visibility = 'visible';
+      card.style.opacity = '0.65';
+      card.style.pointerEvents = 'auto';
     } else if (idx === rightIdx) {
       card.classList.add('is-right');
       card.setAttribute('aria-hidden', 'true');
+      card.style.display = 'block';
+      card.style.visibility = 'visible';
+      card.style.opacity = '0.65';
+      card.style.pointerEvents = 'auto';
+    } else {
+      // 4th (and any other) background card MUST be completely hidden to prevent bleeding/overlap!
+      card.classList.add('is-hidden');
+      card.setAttribute('aria-hidden', 'true');
+      card.style.display = 'none';
+      card.style.visibility = 'hidden';
+      card.style.opacity = '0';
+      card.style.pointerEvents = 'none';
     }
   });
 
-  // Update dots
+  // Update dots indicator
   dots.forEach((dot, idx) => {
     if (idx === activeProjectIndex) {
       dot.classList.add('active');
@@ -1110,16 +1113,25 @@ function updateProjectCarouselUI() {
 }
 
 function stepProjectCarousel(direction) {
-  activeProjectIndex = (activeProjectIndex + direction + totalProjects) % totalProjects;
+  const total = getTotalProjects();
+  activeProjectIndex = (activeProjectIndex + direction + total) % total;
   updateProjectCarouselUI();
 }
 
 function setProjectCard(index) {
-  if (index >= 0 && index < totalProjects) {
+  const total = getTotalProjects();
+  if (index >= 0 && index < total) {
     activeProjectIndex = index;
     updateProjectCarouselUI();
   }
 }
+
+// Global card click handler for index.html onclick="handleCardClick(idx)"
+window.handleCardClick = function(index) {
+  if (index !== activeProjectIndex) {
+    setProjectCard(index);
+  }
+};
 
 // Allow clicking left or right card directly to bring it to center
 document.addEventListener('DOMContentLoaded', () => {

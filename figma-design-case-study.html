@@ -643,12 +643,8 @@
     }
 
     @media (max-width: 768px) {
-      #wireframesSection {
-        display: none !important;
-      }
-      #protoThumbnailsGrid {
-        display: none !important;
-      }
+
+
       .cs-header {
         padding: 14px 18px;
       }
@@ -680,6 +676,31 @@
         grid-template-columns: 1fr !important;
       }
     }
+  
+    /* Fully responsive, touch-friendly thumbnail strips on mobile */
+    @media (max-width: 768px) {
+      .wf-thumbnails-grid {
+        display: flex !important;
+        overflow-x: auto !important;
+        scroll-snap-type: x mandatory !important;
+        gap: 12px !important;
+        padding: 10px 4px 16px !important;
+        -webkit-overflow-scrolling: touch !important;
+      }
+      .wf-slot-card {
+        flex: 0 0 110px !important;
+        scroll-snap-align: start !important;
+      }
+      .siding-showcase-stage {
+        grid-template-columns: 1fr !important;
+        padding: 24px 16px !important;
+      }
+      .siding-phone-bezel {
+        max-width: 280px !important;
+        height: 540px !important;
+      }
+    }
+
   </style>
 
 </head>
@@ -749,11 +770,21 @@
 
           <!-- Side-by-Side Showcase Stage ("Siding One") -->
           <div class="siding-showcase-stage wf-theme">
-            <!-- Left: Curved Mobile Phone Device Frame -->
+            <!-- Left: Curved Mobile Phone Device Frame with Floating Overlap Arrows -->
             <div class="siding-device-wrap">
+              <!-- Floating Left Arrow Overlapping Wireframe Screen -->
+              <button class="proto-bezel-arrow bezel-arrow-prev" onclick="prevWf()" aria-label="Previous Wireframe Screen" title="Previous Wireframe">
+                <i data-lucide="chevron-left"></i>
+              </button>
+
               <div class="siding-phone-bezel">
-                                <img id="mainWfImg" src="etcp-wf-01-home.jpg" alt="Eco Tourism Wireframe Screen 01" class="siding-screen-img">
+                <img id="mainWfImg" src="etcp-wf-01-home.jpg" alt="Eco Tourism Wireframe Screen 01" class="siding-screen-img">
               </div>
+
+              <!-- Floating Right Arrow Overlapping Wireframe Screen -->
+              <button class="proto-bezel-arrow bezel-arrow-next" onclick="nextWf()" aria-label="Next Wireframe Screen" title="Next Wireframe">
+                <i data-lucide="chevron-right"></i>
+              </button>
             </div>
 
             <!-- Right: Rich UX Annotations & Inspector Panel -->

@@ -7159,3 +7159,15 @@ section {
     text-align: center !important;
   }
 }
+
+
+/* Hidden project cards in 3D carousel - STRICT NON-OVERLAP ENFORCEMENT */
+.sided-project-card.is-hidden,
+.sided-project-card:not(.is-center):not(.is-left):not(.is-right) {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: translate3d(0, 0, -500px) scale(0.4) !important;
+  z-index: 0 !important;
+}
