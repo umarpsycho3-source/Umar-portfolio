@@ -7,6 +7,9 @@ Allow: /index.html
 Allow: /spacer-design-case-study.html
 Allow: /figma-design-case-study.html
 Allow: /scentory-case-study.html
+Allow: /google834b7f4cef48e3cf.html
+Allow: /favicon.svg
+Allow: /codecraft-u-icon.svg
 Allow: /*.jpg
 Allow: /*.png
 Allow: /*.svg
