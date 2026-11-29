@@ -1,5 +1,5 @@
 # robots.txt for Mohamed Umar Portfolio
-# https://scentory-lk.vercel.app/
+# https://umarportfolio-alpha.vercel.app/
 
 User-agent: *
 Allow: /
@@ -14,4 +14,4 @@ Allow: /*.css
 Allow: /*.js
 
 # Sitemap location
-Sitemap: https://scentory-lk.vercel.app/sitemap.xml
+Sitemap: https://umarportfolio-alpha.vercel.app/sitemap.xml
