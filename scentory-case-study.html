@@ -45,6 +45,577 @@
     "url": "https://umarportfolio-dev.vercel.app/scentory-case-study.html"
   }
   </script>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg-dark: #08080a;
+      --bg-card: rgba(18, 18, 22, 0.95);
+      --accent-gold: #cfa366;
+      --accent-gold-light: #fed9b7;
+      --accent-gold-glow: rgba(207, 163, 102, 0.35);
+      --text-main: #f8fafc;
+      --text-muted: #a1a1aa;
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --border-gold: rgba(207, 163, 102, 0.3);
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'Space Grotesk', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body.cs-body {
+      background: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Top Progress Bar */
+    .scroll-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #cfa366, #fed9b7, #cfa366);
+      z-index: 1000;
+      width: 0%;
+      transition: width 0.1s ease-out;
+    }
+
+    /* Header */
+    .cs-header {
+      position: sticky;
+      top: 0;
+      background: rgba(8, 8, 10, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      z-index: 100;
+      padding: 16px 32px;
+    }
+
+    .cs-header-inner {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cs-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .cs-back-btn:hover {
+      color: #fed9b7;
+    }
+
+    /* Main Container */
+    .cs-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 50px 24px;
+    }
+
+    /* Hero */
+    .cs-hero {
+      text-align: center;
+      margin-bottom: 50px;
+      position: relative;
+    }
+
+    .cs-hero-ambient {
+      position: absolute;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 650px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(207, 163, 102, 0.22) 0%, rgba(254, 217, 183, 0.08) 40%, transparent 70%);
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .cs-badge-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cs-badge-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      padding: 5px 14px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: #cbd5e1;
+    }
+
+    .cs-badge-tag.gold {
+      background: rgba(207, 163, 102, 0.15);
+      border-color: rgba(207, 163, 102, 0.4);
+      color: #fed9b7;
+    }
+
+    .cs-badge-tag.sold {
+      background: rgba(212, 175, 55, 0.2);
+      border-color: rgba(212, 175, 55, 0.5);
+      color: #fbbf24;
+      font-weight: 700;
+    }
+
+    .cs-title {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      margin-bottom: 18px;
+      line-height: 1.2;
+      position: relative;
+      z-index: 1;
+    }
+
+    .italic-gold {
+      font-style: italic;
+      background: linear-gradient(135deg, #fed9b7 0%, #cfa366 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .cs-subtitle {
+      max-width: 820px;
+      margin: 0 auto 30px;
+      font-size: 16px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cs-hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .btn-launch-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #cfa366, #b8860b);
+      color: #000;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(207, 163, 102, 0.35);
+      transition: all 0.2s;
+    }
+
+    .btn-launch-live:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.1);
+    }
+
+    .btn-secondary-gh {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: #fff;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary-gh:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.25);
+      transform: translateY(-2px);
+    }
+
+    /* Showcase Stage Box */
+    .wireframe-section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .wireframe-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #cfa366;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .wireframe-hint {
+      font-size: 13px;
+      color: #71717a;
+    }
+
+    .website-images-showcase-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 28px;
+      padding: 32px;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85), 0 0 45px rgba(207, 163, 102, 0.08);
+      margin-bottom: 60px;
+    }
+
+    .main-screen-display-frame {
+      border-radius: 20px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+      margin-bottom: 16px;
+      min-height: 480px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .main-screen-img {
+      width: 100%;
+      height: auto;
+      max-height: 720px;
+      object-fit: contain;
+      display: block;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .screen-caption-bar {
+      position: relative;
+      width: 100%;
+      padding: 16px 22px;
+      background: rgba(14, 14, 18, 0.98);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .screen-caption-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .screen-caption-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .thumbnails-strip-grid {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 10px;
+    }
+
+    .thumb-slot-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .thumb-slot-card img {
+      width: 100%;
+      height: 80px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .thumb-title-label {
+      padding: 6px 4px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #a1a1aa;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      background: rgba(10, 10, 14, 0.95);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .thumb-slot-card:hover {
+      border-color: rgba(207, 163, 102, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .thumb-slot-card.is-active {
+      border-color: #cfa366;
+      box-shadow: 0 0 14px rgba(207, 163, 102, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .thumb-slot-card.is-active .thumb-title-label {
+      color: #fed9b7;
+      background: rgba(207, 163, 102, 0.18);
+      font-weight: 700;
+    }
+
+    /* Logo & Colors Grid */
+    .logo-and-colors-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 24px;
+      margin-bottom: 50px;
+    }
+
+    .logo-box-card, .color-plates-box-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 24px;
+      padding: 28px;
+    }
+
+    .logo-display-stage {
+      background: #000;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .official-logo-img {
+      max-width: 180px;
+      max-height: 80px;
+      object-fit: contain;
+    }
+
+    .logo-meta-note {
+      font-size: 13px;
+      color: #71717a;
+      text-align: center;
+    }
+
+    .color-plates-quad-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .plate-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .plate-swatch-bar {
+      height: 48px;
+      width: 100%;
+    }
+
+    .plate-meta-body {
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .plate-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .plate-hex {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #cfa366;
+      margin-bottom: 4px;
+    }
+
+    .plate-role {
+      font-size: 10.5px;
+      color: #71717a;
+    }
+
+    /* Narrative Section */
+    .details-narrative-section {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 24px;
+      padding: 36px;
+      margin-bottom: 50px;
+    }
+
+    .narrative-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+
+    .narrative-text {
+      font-size: 15px;
+      color: #d4d4d8;
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+
+    .feature-points-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feature-pt-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .feature-pt-card h4 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fed9b7;
+      margin-bottom: 8px;
+    }
+
+    .feature-pt-card p {
+      font-size: 13.5px;
+      color: #a1a1aa;
+      line-height: 1.6;
+    }
+
+    /* Feedback Box */
+    .feedback-box-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 24px;
+      padding: 36px;
+      margin-bottom: 50px;
+    }
+
+    .form-input-cs {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 14px 18px;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-input-cs:focus {
+      border-color: #cfa366;
+    }
+
+    .btn-submit-cs {
+      background: #cfa366;
+      color: #000;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-submit-cs:hover {
+      background: #fed9b7;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 1024px) {
+      .thumbnails-strip-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+      .logo-and-colors-grid {
+        grid-template-columns: 1fr;
+      }
+      .feature-points-row {
+        grid-template-columns: 1fr;
+      }
+      .color-plates-quad-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .thumbnails-strip-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .cs-header {
+        padding: 12px 16px;
+      }
+      .cs-container {
+        padding: 30px 16px;
+      }
+      .website-images-showcase-box {
+        padding: 16px;
+      }
+      .main-screen-display-frame {
+        min-height: 280px;
+      }
+    }
+  </style>
+
 </head>
 <body class="cs-body">
 
@@ -69,9 +640,9 @@
         <span style="font-weight: 800; font-size: 20px; color: #fff;">Umar<span style="color: #ff2a2a;">.</span></span>
       </div>
 
-      <a href="https://umarportfolio-dev.vercel.app" target="_blank" rel="noopener" class="btn-launch-live" style="padding: 8px 20px; font-size: 13px;">
-        <span>Launch Store ↗</span>
-      </a>
+      <span class="cs-badge-tag gold" style="font-family: monospace; font-size: 11px; padding: 6px 14px;">
+        CLIENT BUILD &bull; SOLD
+      </span>
     </div>
   </header>
 
@@ -97,10 +668,10 @@
         </p>
 
         <div class="cs-hero-actions">
-          <a href="https://umarportfolio-dev.vercel.app" target="_blank" rel="noopener" class="btn-launch-live">
-            <i data-lucide="external-link"></i>
-            <span>Visit Live Platform (umarportfolio-dev.vercel.app)</span>
-          </a>
+          <div class="btn-launch-live" style="background: rgba(212, 175, 55, 0.15); border: 1px solid rgba(212, 175, 55, 0.4); color: #fbbf24; cursor: default; box-shadow: none;">
+            <i data-lucide="lock"></i>
+            <span>Private Commercial Platform (Sold to Client &bull; Acquired)</span>
+          </div>
           <a href="https://github.com/umarpsycho3-source" target="_blank" rel="noopener" class="btn-secondary-gh">
             <i data-lucide="github"></i>
             <span>Inspect GitHub Codebase</span>
@@ -138,9 +709,9 @@
               <div class="screen-caption-title" id="screenTitle">01 / Customer Account Sign-In &amp; Authentication Portal</div>
               <div class="screen-caption-desc" id="screenSub">Brutalist gold emblem authentication portal with seamless sign-in and register tabs.</div>
             </div>
-            <a href="https://umarportfolio-dev.vercel.app" target="_blank" rel="noopener" class="cs-badge-tag gold" style="text-decoration: none;">
-              Inspect Live ↗
-            </a>
+            <span class="cs-badge-tag gold" style="font-family: monospace; font-size: 11px;">
+              VERIFIED CLIENT BUILD (SOLD)
+            </span>
           </div>
 
           <!-- Thumbnails Strip (Sign In is 1st, followed by the complete store flow) -->

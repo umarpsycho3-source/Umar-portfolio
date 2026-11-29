@@ -54,4 +54,17 @@
     </image:image>
   </url>
 
+  <!-- Tactile POS & Retail ERP System Case Study -->
+  <url>
+    <loc>https://umarportfolio-dev.vercel.app/pos-system-case-study.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://umarportfolio-dev.vercel.app/pos-cover.jpg</image:loc>
+      <image:title>Tactile POS &amp; Retail ERP System — Desktop Software Case Study</image:title>
+      <image:caption>Retail Point of Sale and Stock ERP Architecture by Mohamed Umar</image:caption>
+    </image:image>
+  </url>
+
 </urlset>

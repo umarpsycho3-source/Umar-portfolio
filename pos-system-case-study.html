@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tactile POS &amp; Retail ERP System Case Study — Mohamed Umar | Full-Stack &amp; Desktop Software Developer Sri Lanka</title>
+  <meta name="title" content="Tactile POS &amp; Retail ERP System Case Study — Mohamed Umar | Full-Stack &amp; Desktop Software Developer Sri Lanka">
+  <meta name="description" content="In-depth case study of the Retail POS &amp; Inventory ERP System engineered by Mohamed Umar: 12 modules including Fast-Billing, Sales Ledger, Stock Management, Customer Credit Balances, Cheque Tracking, and Thermal ESC/POS Receipt Printing.">
+  <meta name="keywords" content="POS System Sri Lanka, Point of Sale Developer Kandy, Retail ERP Software, Inventory Management System, Barcode Billing Software, Mohamed Umar, Electron React POS, LKR Retail POS">
+  <meta name="author" content="Mohamed Umar">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://umarportfolio-dev.vercel.app/pos-system-case-study.html">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- Geo Meta Tags (Kandy, Sri Lanka) -->
+  <meta name="geo.region" content="LK-CP">
+  <meta name="geo.placename" content="Kandy, Central Province, Sri Lanka">
+  <meta name="geo.position" content="7.2906;80.6337">
+  <meta name="ICBM" content="7.2906, 80.6337">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://umarportfolio-dev.vercel.app/pos-system-case-study.html">
+  <meta property="og:title" content="Tactile POS &amp; Retail ERP System Case Study — Mohamed Umar">
+  <meta property="og:description" content="12-module enterprise POS and inventory management suite with sub-second barcode billing, customer credit ledger, and thermal printing.">
+  <meta property="og:image" content="https://umarportfolio-dev.vercel.app/pos-cover.jpg">
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Tactile POS & Retail ERP System",
+    "operatingSystem": "Windows, macOS, Linux",
+    "applicationCategory": "BusinessApplication",
+    "author": {
+      "@type": "Person",
+      "name": "Mohamed Umar",
+      "jobTitle": "Professional Software Engineer & Full-Stack Developer",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Kandy",
+        "addressCountry": "LK"
+      }
+    },
+    "description": "Enterprise-grade point of sale, multi-tier product pricing, customer credit management, cheque realization, and inventory ERP software engineered for high-volume retail by Mohamed Umar.",
+    "url": "https://umarportfolio-dev.vercel.app/pos-system-case-study.html",
+    "image": "https://umarportfolio-dev.vercel.app/pos-cover.jpg"
+  }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg-dark: #080a10;
+      --bg-card: rgba(14, 18, 28, 0.95);
+      --accent-emerald: #10b981;
+      --accent-glow: rgba(16, 185, 129, 0.35);
+      --accent-cyan: #06b6d4;
+      --accent-indigo: #6366f1;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'Space Grotesk', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Top Progress Bar */
+    .scroll-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #10b981, #06b6d4, #6366f1);
+      z-index: 1000;
+      width: 0%;
+      transition: width 0.1s ease-out;
+    }
+
+    /* Header */
+    .cs-header {
+      position: sticky;
+      top: 0;
+      background: rgba(8, 10, 16, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      z-index: 100;
+      padding: 16px 32px;
+    }
+
+    .cs-header-inner {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cs-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .cs-back-btn:hover {
+      color: #34d399;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .header-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #34d399;
+    }
+
+    /* Main Container */
+    .cs-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 50px 24px;
+    }
+
+    /* Hero */
+    .cs-hero {
+      text-align: center;
+      margin-bottom: 50px;
+      position: relative;
+    }
+
+    .cs-hero-ambient {
+      position: absolute;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 650px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.22) 0%, rgba(6, 182, 212, 0.12) 40%, transparent 70%);
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .cs-badge-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cs-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: #cbd5e1;
+    }
+
+    .cs-tag.emerald {
+      background: rgba(16, 185, 129, 0.15);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #34d399;
+    }
+
+    .cs-tag.indigo {
+      background: rgba(99, 102, 241, 0.15);
+      border-color: rgba(99, 102, 241, 0.4);
+      color: #a5b4fc;
+    }
+
+    .cs-title {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      margin-bottom: 18px;
+      line-height: 1.2;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cs-title span.emerald-highlight {
+      background: linear-gradient(135deg, #34d399 0%, #059669 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .cs-subtitle {
+      max-width: 820px;
+      margin: 0 auto 30px;
+      font-size: 16px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Hero Quick KPI Strip */
+    .hero-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      max-width: 960px;
+      margin: 0 auto 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-kpi-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 16px 14px;
+      text-align: center;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .hero-kpi-card:hover {
+      border-color: rgba(16, 185, 129, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .hero-kpi-val {
+      font-size: 24px;
+      font-weight: 800;
+      color: #34d399;
+      font-family: var(--font-mono);
+      margin-bottom: 4px;
+    }
+
+    .hero-kpi-label {
+      font-size: 12px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+
+    /* Section Headers */
+    .wireframe-section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .wireframe-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #34d399;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .wireframe-hint {
+      font-size: 13px;
+      color: #64748b;
+    }
+
+    /* Interactive Showcase Stage Box */
+    .website-images-showcase-box {
+      background: var(--bg-card);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      border-radius: 28px;
+      padding: 32px;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85), 0 0 45px rgba(16, 185, 129, 0.08);
+      margin-bottom: 60px;
+      position: relative;
+    }
+
+    .main-screen-display-frame {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+      margin-bottom: 16px;
+      min-height: 480px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .main-screen-img {
+      width: 100%;
+      height: auto;
+      max-height: 720px;
+      object-fit: contain;
+      display: block;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    /* Screen Caption Bar */
+    .screen-caption-bar {
+      position: relative;
+      width: 100%;
+      padding: 16px 22px;
+      background: rgba(14, 18, 28, 0.98);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .screen-caption-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .screen-caption-desc {
+      font-size: 14px;
+      color: #94a3b8;
+      line-height: 1.5;
+    }
+
+    .screen-counter-badge {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #34d399;
+      white-space: nowrap;
+      font-weight: 700;
+    }
+
+    /* Thumbnails Strip Grid (12 modules) */
+    .thumbnails-strip-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+    }
+
+    .thumb-slot-card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .thumb-slot-card img {
+      width: 100%;
+      height: 95px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .thumb-title-label {
+      padding: 7px 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #94a3b8;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      background: rgba(10, 14, 22, 0.95);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .thumb-slot-card:hover {
+      border-color: rgba(16, 185, 129, 0.5);
+      transform: translateY(-3px);
+    }
+
+    .thumb-slot-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .thumb-slot-card:hover .thumb-title-label {
+      color: #ffffff;
+    }
+
+    .thumb-slot-card.is-active {
+      border-color: #10b981;
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .thumb-slot-card.is-active .thumb-title-label {
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.18);
+      font-weight: 700;
+    }
+
+    /* Modules Architecture Section */
+    .cs-section {
+      margin-bottom: 70px;
+    }
+
+    .cs-section-title {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cs-section-desc {
+      font-size: 16px;
+      color: #94a3b8;
+      margin-bottom: 30px;
+      max-width: 800px;
+    }
+
+    .modules-card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .module-card {
+      background: rgba(14, 18, 28, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 24px;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .module-card:hover {
+      border-color: rgba(16, 185, 129, 0.35);
+      transform: translateY(-3px);
+    }
+
+    .module-icon-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .module-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .module-desc {
+      font-size: 14px;
+      color: #94a3b8;
+      line-height: 1.6;
+    }
+
+    /* Tech Stack Matrix */
+    .specs-matrix-box {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 24px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .spec-group h4 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #34d399;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      font-family: var(--font-mono);
+    }
+
+    .spec-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .spec-list li {
+      font-size: 14px;
+      color: #cbd5e1;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .spec-list li i {
+      color: #34d399;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    /* Feedback / Review Section */
+    .feedback-box {
+      background: var(--bg-card);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: 24px;
+      padding: 36px;
+      margin-bottom: 60px;
+    }
+
+    .feedback-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .input-field {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 14px 18px;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-field:focus {
+      border-color: #10b981;
+    }
+
+    .btn-submit-feedback {
+      background: #10b981;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-submit-feedback:hover {
+      background: #059669;
+      transform: translateY(-2px);
+    }
+
+    /* Next Project Navigation */
+    .cs-next-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 32px 0 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .next-nav-card {
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: #ffffff;
+      padding: 16px 24px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      transition: all 0.25s;
+    }
+
+    .next-nav-card:hover {
+      border-color: rgba(16, 185, 129, 0.4);
+      transform: translateY(-2px);
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .next-nav-label {
+      font-size: 12px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+    }
+
+    .next-nav-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .thumbnails-strip-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .modules-card-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .specs-matrix-box {
+        grid-template-columns: 1fr;
+      }
+      .hero-kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .thumbnails-strip-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .modules-card-grid {
+        grid-template-columns: 1fr;
+      }
+      .feedback-form-grid {
+        grid-template-columns: 1fr;
+      }
+      .cs-header {
+        padding: 12px 16px;
+      }
+      .cs-container {
+        padding: 30px 16px;
+      }
+      .website-images-showcase-box {
+        padding: 16px;
+      }
+      .main-screen-display-frame {
+        min-height: 280px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Global Scroll Progress Bar -->
+  <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+
+  <!-- Sticky Top Header -->
+  <header class="cs-header">
+    <div class="cs-header-inner">
+      <a href="index.html#work" class="cs-back-btn">
+        <i data-lucide="arrow-left"></i>
+        <span>Back to Portfolio</span>
+      </a>
+
+      <div class="header-brand">
+        <span style="font-weight: 800; font-size: 20px; color: #fff;">Umar<span style="color: #10b981;">.</span></span>
+      </div>
+
+      <span class="header-badge">COMMERCIAL POS &bull; OFFLINE CAPABLE</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="cs-container">
+      
+      <!-- Hero -->
+      <section class="cs-hero">
+        <div class="cs-hero-ambient"></div>
+
+        <div class="cs-badge-row">
+          <span class="cs-tag emerald">[ CASE STUDY 02 ]</span>
+          <span class="cs-tag">RETAIL POS &amp; INVENTORY ERP</span>
+          <span class="cs-tag indigo">12 PRODUCTION MODULES</span>
+          <span class="cs-tag">OFFLINE CAPABLE</span>
+        </div>
+
+        <h1 class="cs-title">
+          Tactile POS &amp; ERP &mdash; <span class="emerald-highlight">Enterprise Point of Sale</span> &amp; Stock Engine
+        </h1>
+
+        <p class="cs-subtitle">
+          High-throughput cashier terminal engineered for fast-paced retail stores. Features sub-second barcode billing, customer credit ledgers, cheque clearance workflows, petty cash balancing, and real-time executive analytics.
+        </p>
+
+        <!-- KPI Metrics Strip -->
+        <div class="hero-kpi-grid">
+          <div class="hero-kpi-card">
+            <div class="hero-kpi-val">&lt; 0.2s</div>
+            <div class="hero-kpi-label">Barcode Scan to Bill</div>
+          </div>
+          <div class="hero-kpi-card">
+            <div class="hero-kpi-val">12</div>
+            <div class="hero-kpi-label">Integrated Modules</div>
+          </div>
+          <div class="hero-kpi-card">
+            <div class="hero-kpi-val">100%</div>
+            <div class="hero-kpi-label">Offline Reliability</div>
+          </div>
+          <div class="hero-kpi-card">
+            <div class="hero-kpi-val">58/80mm</div>
+            <div class="hero-kpi-label">Thermal ESC/POS</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           INTERACTIVE 12-SCREEN SHOWCASE (User Spec: 1st Login, 2nd Dashboard)
+           ==================================================================== -->
+      <div class="wireframe-section-header">
+        <div class="wireframe-label">
+          <i data-lucide="monitor"></i>
+          <span>Production UI System &bull; 12 High-Resolution Modules</span>
+        </div>
+        <span class="wireframe-hint">Click any module thumbnail below to inspect</span>
+      </div>
+
+      <div class="website-images-showcase-box">
+        <!-- Main Screen Display Frame (1st Screen: Login) -->
+        <div class="main-screen-display-frame">
+          <img src="pos-01-login.jpg" 
+               id="mainScreenImg" 
+               alt="POS System Screen Preview" 
+               class="main-screen-img">
+        </div>
+
+        <!-- Non-overlapping Screen Caption Bar -->
+        <div class="screen-caption-bar">
+          <div>
+            <div class="screen-caption-title" id="screenTitle">01 / Enterprise System Authentication &amp; Cashier Access Portal</div>
+            <div class="screen-caption-desc" id="screenSub">Secure operator sign-in with role-based access control, cashier shift assignment, and encrypted session security.</div>
+          </div>
+          <span class="screen-counter-badge" id="screenCounter">SCREEN 01 OF 12</span>
+        </div>
+
+        <!-- Thumbnails Strip (1st Login, 2nd Dashboard, followed by 10 remaining modules) -->
+        <div class="thumbnails-strip-grid">
+          
+          <!-- 01: Login -->
+          <div class="thumb-slot-card is-active" onclick="switchPosScreen(0)">
+            <img src="pos-01-login.jpg" alt="01: Login">
+            <span class="thumb-title-label">01: Login</span>
+          </div>
+
+          <!-- 02: Dashboard -->
+          <div class="thumb-slot-card" onclick="switchPosScreen(1)">
+            <img src="pos-02-dashboard.jpg" alt="02: Dashboard">
+            <span class="thumb-title-label">02: Dashboard</span>
+          </div>
+
+          <!-- 03: Billing Terminal -->
+          <div class="thumb-slot-card" onclick="switchPosScreen(2)">
+            <img src="pos-03-billing.png" alt="03: Billing">
+            <span class="thumb-title-label">03: POS Billing</span>
+          </div>
+
+          <!-- 04: Sales -->
+          <div class="thumb-slot-card" onclick="switchPosScreen(3)">
+            <img src="pos-04-sales.jpg" alt="04: Sales">
+            <span class="thumb-title-label">04: Sales Ledger</span>
+          </div>
+
+          <!-- 05: Products -->
+          <div class="thumb-slot-card" onclick="switchPosScreen(4)">
+            <img src="pos-05-products.jpg" alt="05: Products">
+            <span class="thumb-title-label">05: Products</span>
+          </div>
+
+          <!-- 06: Stock -->
+          <div class="thumb-slot-card" onclick="switchPosScreen(5)">
+            <img src="pos-06-stock.png" alt="06: Stock">
+            <span class="thumb-title-label">06: Stock Audit</span>
+          </div>
+
+          <!-- 07: Customers -->
+          <div class="thumb-slot-card" onclick="switchPosScreen(6)">
+            <img src="pos-07-customers.png" alt="07: Customers">
+            <span class="thumb-title-label">07: Customers</span>
+          </div>
+
+          <!-- 08: Balance -->
+          <div class="thumb-slot-card" onclick="switchPosScreen(7)">
+            <img src="pos-08-balance.jpg" alt="08: Balance">
+            <span class="thumb-title-label">08: Balances</span>
+          </div>
+
+          <!-- 09: Cheques -->
+          <div class="thumb-slot-card" onclick="switchPosScreen(8)">
+            <img src="pos-09-cheques.jpg" alt="09: Cheques">
+            <span class="thumb-title-label">09: Cheques</span>
+          </div>
+
+          <!-- 10: Expenses -->
+          <div class="thumb-slot-card" onclick="switchPosScreen(9)">
+            <img src="pos-10-expenses.png" alt="10: Expenses">
+            <span class="thumb-title-label">10: Expenses</span>
+          </div>
+
+          <!-- 11: Reports -->
+          <div class="thumb-slot-card" onclick="switchPosScreen(10)">
+            <img src="pos-11-reports.jpg" alt="11: Reports">
+            <span class="thumb-title-label">11: Reports</span>
+          </div>
+
+          <!-- 12: Settings -->
+          <div class="thumb-slot-card" onclick="switchPosScreen(11)">
+            <img src="pos-12-settings.png" alt="12: Settings">
+            <span class="thumb-title-label">12: Settings</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           MODULES ARCHITECTURE BREAKDOWN
+           ==================================================================== -->
+      <section class="cs-section">
+        <h2 class="cs-section-title">
+          <i data-lucide="layout-grid" style="color: #34d399;"></i>
+          <span>Core Engineering Architecture</span>
+        </h2>
+        <p class="cs-section-desc">
+          Designed specifically for fast-paced retail shops, hardware stores, and supermarkets requiring continuous offline capability, high transaction velocity, and strict cash governance.
+        </p>
+
+        <div class="modules-card-grid">
+          
+          <div class="module-card">
+            <div class="module-icon-wrap">
+              <i data-lucide="zap"></i>
+            </div>
+            <h3 class="module-title">Keyboard-First Fast Checkout</h3>
+            <p class="module-desc">
+              Cashiers can execute full sales without touching the mouse. Hotkeys for item search (Insert), item discount (End), quick payment (+), hold bill, and day-end cash register.
+            </p>
+          </div>
+
+          <div class="module-card">
+            <div class="module-icon-wrap">
+              <i data-lucide="layers"></i>
+            </div>
+            <h3 class="module-title">Multi-Tier Pricing Engine</h3>
+            <p class="module-desc">
+              Dynamic pricing supporting Buy Price, Retail Sale Price, Wholesale, and Special Client discount tiers with automated Sinhala &amp; English SKU matching.
+            </p>
+          </div>
+
+          <div class="module-card">
+            <div class="module-icon-wrap">
+              <i data-lucide="credit-card"></i>
+            </div>
+            <h3 class="module-title">Customer Credit &amp; Debtor Ledger</h3>
+            <p class="module-desc">
+              Track customer balances, overdue invoice settlements, partial repayments, and credit limits with comprehensive payment history records.
+            </p>
+          </div>
+
+          <div class="module-card">
+            <div class="module-icon-wrap">
+              <i data-lucide="file-check-2"></i>
+            </div>
+            <h3 class="module-title">Cheque Realization Tracker</h3>
+            <p class="module-desc">
+              Banking module monitoring post-dated and realized cheques, issuing banks, maturity dates, and status updates (Pending, Deposited, Cleared, Bounced).
+            </p>
+          </div>
+
+          <div class="module-card">
+            <div class="module-icon-wrap">
+              <i data-lucide="wallet"></i>
+            </div>
+            <h3 class="module-title">Cash Drawer &amp; Day Float</h3>
+            <p class="module-desc">
+              Enforces Day-Start cash float logging (e.g. LKR 10,000.00), petty cash voucher disbursements, and end-of-shift drawer reconciliation to eradicate discrepancies.
+            </p>
+          </div>
+
+          <div class="module-card">
+            <div class="module-icon-wrap">
+              <i data-lucide="printer"></i>
+            </div>
+            <h3 class="module-title">Hardware &amp; ESC/POS Printing</h3>
+            <p class="module-desc">
+              Native serial/USB communication with ESC/POS 58mm and 80mm thermal receipt printers, electronic RJ11 cash drawers, and barcode scanners.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           TECHNICAL SPECIFICATIONS MATRIX
+           ==================================================================== -->
+      <section class="cs-section">
+        <h2 class="cs-section-title">
+          <i data-lucide="cpu" style="color: #34d399;"></i>
+          <span>Technical Specifications</span>
+        </h2>
+        <p class="cs-section-desc">
+          Built with an enterprise desktop stack delivering resilience against power disruptions, internet drops, and high hardware durability.
+        </p>
+
+        <div class="specs-matrix-box">
+          <div class="spec-group">
+            <h4>Software &amp; Frameworks</h4>
+            <ul class="spec-list">
+              <li><i data-lucide="check"></i> <strong>Core Runtime:</strong> Electron.js / Modern React / Node.js</li>
+              <li><i data-lucide="check"></i> <strong>Local Database:</strong> SQLite with WAL Mode (Write-Ahead Logging)</li>
+              <li><i data-lucide="check"></i> <strong>UI Styling:</strong> Tailwind CSS &amp; Custom Dark Enterprise Theme</li>
+              <li><i data-lucide="check"></i> <strong>Charts &amp; Visuals:</strong> Chart.js / SVG Canvas Vector Visuals</li>
+              <li><i data-lucide="check"></i> <strong>Search Engine:</strong> Dual-language Sinhala &amp; English phonetic index</li>
+            </ul>
+          </div>
+
+          <div class="spec-group">
+            <h4>Hardware &amp; Device Interop</h4>
+            <ul class="spec-list">
+              <li><i data-lucide="check"></i> <strong>Printers:</strong> ESC/POS Thermal 58mm &amp; 80mm (USB, LAN, Serial)</li>
+              <li><i data-lucide="check"></i> <strong>Scanners:</strong> 1D / 2D Barcode &amp; QR Code Scanners (HID &amp; VCP)</li>
+              <li><i data-lucide="check"></i> <strong>Cash Drawer:</strong> 12V / 24V RJ11 Solenoid trigger via printer pulse</li>
+              <li><i data-lucide="check"></i> <strong>Backup:</strong> Automatic encrypted end-of-day database dump to cloud/USB</li>
+              <li><i data-lucide="check"></i> <strong>Currency:</strong> Sri Lankan Rupee (LKR) Native Formatting</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           CLIENT SATISFACTION & FEEDBACK
+           ==================================================================== -->
+      <section class="cs-section">
+        <div class="feedback-box">
+          <h3 style="font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 8px;">
+            Client Review &bull; Retail Store Operations
+          </h3>
+          <p style="font-size: 14px; color: #94a3b8; margin-bottom: 24px;">
+            Verified feedback from the retail store management team utilizing this POS &amp; ERP software daily.
+          </p>
+
+          <div id="csFeedbackList" style="margin-bottom: 24px;">
+            <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(16,185,129,0.3); border-radius: 14px; padding: 20px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <div>
+                  <strong style="color: #fff; font-size: 16px;">Supermarket Operations Manager</strong>
+                  <span style="color: #34d399; font-size: 12px; margin-left: 8px; font-family: monospace;">&bull; Central Province, LK</span>
+                </div>
+                <div style="color: #34d399; font-size: 15px;">★★★★★</div>
+              </div>
+              <p style="font-size: 14px; color: #cbd5e1; line-height: 1.6; margin: 0;">
+                "Mohamed Umar built a lightning-fast POS that solved our peak rush hour bottlenecks. The keyboard shortcuts, day float control, and customer credit ledger gave us complete control over store inventory and debtor collections. Highly recommended!"
+              </p>
+            </div>
+          </div>
+
+          <!-- Add Review Form -->
+          <form id="csFeedbackForm" onsubmit="handleFeedbackSubmit(event)">
+            <div class="feedback-form-grid">
+              <input type="text" id="reviewerName" class="input-field" placeholder="Your Name or Business Title" required>
+              <input type="text" id="reviewerRole" class="input-field" placeholder="Role (e.g. Retailer / Cashier)" required>
+            </div>
+            <textarea id="reviewerMsg" class="input-field" rows="3" style="resize: vertical; margin-bottom: 16px;" placeholder="Share your experience with this software architecture..." required></textarea>
+            <button type="submit" class="btn-submit-feedback">
+              <i data-lucide="send"></i>
+              <span>Submit Review</span>
+            </button>
+            <span id="csSuccessNotice" style="display: none; color: #34d399; font-size: 14px; margin-left: 14px;">Review submitted successfully!</span>
+          </form>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           NEXT PROJECT NAVIGATION
+           ==================================================================== -->
+      <div class="cs-next-nav">
+        <a href="scentory-case-study.html" class="next-nav-card">
+          <i data-lucide="arrow-left" style="color: #cfa366;"></i>
+          <div>
+            <div class="next-nav-label">Previous Project</div>
+            <div class="next-nav-title">Scentory.lk Luxury Fragrance</div>
+          </div>
+        </a>
+
+        <a href="spacer-design-case-study.html" class="next-nav-card" style="margin-left: auto;">
+          <div style="text-align: right;">
+            <div class="next-nav-label">Next Project</div>
+            <div class="next-nav-title">Spacer Cloud Aerospace Enclave</div>
+          </div>
+          <i data-lucide="arrow-right" style="color: #38bdf8;"></i>
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Lucide icons initialization and interactive switcher script -->
+  <script>
+    if (window.lucide) {
+      lucide.createIcons();
+    }
+
+    // Top Scroll Progress Bar
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      const bar = document.getElementById('scrollProgressBar');
+      if (bar) bar.style.width = scrolled + '%';
+    });
+
+    // 12 Production Screens Data (1st Login, 2nd Dashboard, followed by other 10)
+    const posScreens = [
+      {
+        src: 'pos-01-login.jpg',
+        title: '01 / Enterprise System Authentication & Cashier Access Portal',
+        sub: 'Secure operator sign-in with role-based access control, cashier shift assignment, and encrypted session security.'
+      },
+      {
+        src: 'pos-02-dashboard.jpg',
+        title: '02 / Real-Time Business Analytics & Executive KPI Dashboard',
+        sub: 'Live business performance monitor displaying Today Revenue, Invoices, Customers, Start Cash (LKR 10,000), Monthly Income, Profit, and Category Sales Distribution.'
+      },
+      {
+        src: 'pos-03-billing.png',
+        title: '03 / High-Speed POS Fast-Billing Terminal & Thermal Checkout',
+        sub: 'Keyboard-first barcode scanner billing interface with item discounts, hold bill capability, cash in/out drawer triggers, and rapid one-click Payment (+).'
+      },
+      {
+        src: 'pos-04-sales.jpg',
+        title: '04 / Sales Ledger, Invoice Filtering & Multi-Tender Tracking',
+        sub: 'Transaction ledger with date range filtering, payment type segmentation (Cash, Card, Cheque, Credit, Points), and itemized invoice search.'
+      },
+      {
+        src: 'pos-05-products.jpg',
+        title: '05 / Product Catalog & Automated Barcode Engine',
+        sub: 'Complete inventory directory with barcode generation, multi-tier pricing (Buy, Retail, Wholesale, Special), and supplier association.'
+      },
+      {
+        src: 'pos-06-stock.png',
+        title: '06 / Multi-Branch Inventory Tracking & Stock-In/Out Ledger',
+        sub: 'Real-time stock adjustments, batch-wise availability auditing, cost vs MRP tracking, and warehouse location management.'
+      },
+      {
+        src: 'pos-07-customers.png',
+        title: '07 / Customer Relationship Management & Credit Profiles',
+        sub: 'Customer contact directory, loyalty points accumulation, purchase frequency, and custom credit allowance limits.'
+      },
+      {
+        src: 'pos-08-balance.jpg',
+        title: '08 / Customer Credit Ledger & Overdue Balance Settlements',
+        sub: 'Debtor aging analysis, invoice settlement recording, balance payment receipts, and overdue credit tracking.'
+      },
+      {
+        src: 'pos-09-cheques.jpg',
+        title: '09 / Cheque Register & Banking Clearance Status Tracker',
+        sub: 'Post-dated cheque management, issuing bank details, maturity calendar, and status updates (Pending, Deposited, Realized, Bounced).'
+      },
+      {
+        src: 'pos-10-expenses.png',
+        title: '10 / Cash Drawer Register & Operating Expenses Audit',
+        sub: 'Daily petty cash control, Day-Start cash float logging (LKR 10,000.00), categorical expense vouchers, and drawer balancing.'
+      },
+      {
+        src: 'pos-11-reports.jpg',
+        title: '11 / Audit-Ready Business Reports & Financial Analytics',
+        sub: 'Comprehensive sales reports, daily profit calculations, cashier shift summaries, and exportable financial audits.'
+      },
+      {
+        src: 'pos-12-settings.png',
+        title: '12 / Hardware Integration & Receipt Customization Hub',
+        sub: 'Hardware configuration for ESC/POS thermal printers (58/80mm), barcode scanner baud rate, custom receipt headers, and tax rules.'
+      }
+    ];
+
+    let currentScreenIdx = 0;
+
+    function switchPosScreen(idx) {
+      if (idx < 0 || idx >= posScreens.length) return;
+      currentScreenIdx = idx;
+
+      const mainImg = document.getElementById('mainScreenImg');
+      const titleEl = document.getElementById('screenTitle');
+      const subEl = document.getElementById('screenSub');
+      const counterEl = document.getElementById('screenCounter');
+
+      // Fade transition
+      mainImg.style.opacity = '0.3';
+      mainImg.style.transform = 'scale(0.99)';
+
+      setTimeout(() => {
+        mainImg.src = posScreens[idx].src;
+        titleEl.textContent = posScreens[idx].title;
+        subEl.textContent = posScreens[idx].sub;
+        counterEl.textContent = `SCREEN ${(idx + 1).toString().padStart(2, '0')} OF 12`;
+
+        mainImg.style.opacity = '1';
+        mainImg.style.transform = 'scale(1)';
+      }, 150);
+
+      // Update active thumbnail
+      const cards = document.querySelectorAll('.thumb-slot-card');
+      cards.forEach((c, i) => {
+        if (i === idx) {
+          c.classList.add('is-active');
+          c.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        } else {
+          c.classList.remove('is-active');
+        }
+      });
+    }
+
+    function handleFeedbackSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('reviewerName').value.trim();
+      const role = document.getElementById('reviewerRole').value.trim();
+      const msg = document.getElementById('reviewerMsg').value.trim();
+
+      if (!name || !msg) return;
+
+      const item = document.createElement('div');
+      item.style.background = 'rgba(255,255,255,0.03)';
+      item.style.border = '1px solid rgba(16,185,129,0.3)';
+      item.style.borderRadius = '14px';
+      item.style.padding = '20px';
+      item.style.marginBottom = '14px';
+      item.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+          <div>
+            <strong style="color: #fff; font-size: 16px;">${name}</strong>
+            <span style="color: #34d399; font-size: 12px; margin-left: 8px; font-family: monospace;">&bull; ${role}</span>
+          </div>
+          <div style="color: #34d399; font-size: 15px;">★★★★★</div>
+        </div>
+        <p style="font-size: 14px; color: #cbd5e1; line-height: 1.6; margin: 0;">
+          "${msg}"
+        </p>
+      `;
+
+      document.getElementById('csFeedbackList').prepend(item);
+      document.getElementById('csFeedbackForm').reset();
+      document.getElementById('csSuccessNotice').style.display = 'inline';
+    }
+  </script>
+</body>
+</html>

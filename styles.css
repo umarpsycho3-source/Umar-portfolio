@@ -6449,6 +6449,54 @@ section {
   box-shadow: 0 25px 60px rgba(0, 0, 0, 0.95), 0 0 35px rgba(168, 85, 247, 0.2);
 }
 
+/* Emerald Theme for Retail POS & ERP */
+.sided-project-card.emerald-theme .sided-card-inner {
+  border-color: rgba(16, 185, 129, 0.35);
+}
+.sided-project-card.emerald-theme.is-center .sided-card-inner {
+  border-color: rgba(16, 185, 129, 0.7);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.95), 0 0 40px rgba(16, 185, 129, 0.25);
+}
+
+.sided-status-pill.emerald {
+  border-color: rgba(16, 185, 129, 0.45);
+  color: #34d399;
+}
+
+.live-dot-emerald {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+}
+
+.sided-tag.emerald {
+  background: rgba(16, 185, 129, 0.15);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.emerald-btn {
+  background: linear-gradient(135deg, #10b981, #059669);
+  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.4);
+}
+
+.sided-icon-btn.emerald-icon:hover {
+  background: rgba(16, 185, 129, 0.2);
+  border-color: #10b981;
+  color: #34d399;
+}
+
+.sided-project-card.is-hidden {
+  transform: translate3d(0, 0, -150px) scale(0.65);
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+}
+
+
 /* Card Media */
 .sided-card-media {
   height: 220px;
