@@ -677,27 +677,62 @@
       }
     }
   
-    /* Fully responsive, touch-friendly thumbnail strips on mobile */
-    @media (max-width: 768px) {
-      .wf-thumbnails-grid {
-        display: flex !important;
-        overflow-x: auto !important;
-        scroll-snap-type: x mandatory !important;
-        gap: 12px !important;
-        padding: 10px 4px 16px !important;
-        -webkit-overflow-scrolling: touch !important;
+    
+
+  
+    /* Sleek Dot Pills for Wireframes & Prototypes */
+    .screen-dot-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 0 10px;
+    }
+    .screen-dot-pill {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      padding: 0;
+    }
+    .screen-dot-pill:hover {
+      background: rgba(255, 255, 255, 0.5);
+      transform: scale(1.2);
+    }
+    .screen-dot-pill.active {
+      width: 22px;
+      border-radius: 9999px;
+      background: #a855f7;
+      box-shadow: 0 0 10px rgba(168, 85, 247, 0.6);
+    }
+    .proto-theme .screen-dot-pill.active {
+      background: #3b82f6;
+      box-shadow: 0 0 10px rgba(59, 130, 246, 0.6);
+    }
+
+    /* Fixed Bezel Arrow Layout - Outside the Phone Bezel */
+    .siding-device-wrap {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .bezel-arrow-prev {
+      left: calc(50% - 195px);
+    }
+    .bezel-arrow-next {
+      right: calc(50% - 195px);
+    }
+    @media (max-width: 900px) {
+      .bezel-arrow-prev {
+        left: 6px !important;
       }
-      .wf-slot-card {
-        flex: 0 0 110px !important;
-        scroll-snap-align: start !important;
-      }
-      .siding-showcase-stage {
-        grid-template-columns: 1fr !important;
-        padding: 24px 16px !important;
-      }
-      .siding-phone-bezel {
-        max-width: 280px !important;
-        height: 540px !important;
+      .bezel-arrow-next {
+        right: 6px !important;
       }
     }
 
@@ -770,19 +805,20 @@
 
           <!-- Side-by-Side Showcase Stage ("Siding One") -->
           <div class="siding-showcase-stage wf-theme">
-            <!-- Left: Curved Mobile Phone Device Frame with Floating Overlap Arrows -->
+            <!-- Left: Curved Mobile Phone Device Frame with Floating Bezel Arrows -->
             <div class="siding-device-wrap">
-              <!-- Floating Left Arrow Overlapping Wireframe Screen -->
-              <button class="proto-bezel-arrow bezel-arrow-prev" onclick="prevWf()" aria-label="Previous Wireframe Screen" title="Previous Wireframe">
+              <!-- Floating Left Arrow -->
+              <button class="proto-bezel-arrow bezel-arrow-prev" onclick="prevWf()" aria-label="Previous Wireframe Screen" title="Previous Screen">
                 <i data-lucide="chevron-left"></i>
               </button>
 
               <div class="siding-phone-bezel">
+                <div class="siding-notch"><div class="siding-camera-lens"></div></div>
                 <img id="mainWfImg" src="etcp-wf-01-home.jpg" alt="Eco Tourism Wireframe Screen 01" class="siding-screen-img">
               </div>
 
-              <!-- Floating Right Arrow Overlapping Wireframe Screen -->
-              <button class="proto-bezel-arrow bezel-arrow-next" onclick="nextWf()" aria-label="Next Wireframe Screen" title="Next Wireframe">
+              <!-- Floating Right Arrow -->
+              <button class="proto-bezel-arrow bezel-arrow-next" onclick="nextWf()" aria-label="Next Wireframe Screen" title="Next Screen">
                 <i data-lucide="chevron-right"></i>
               </button>
             </div>
@@ -836,48 +872,12 @@
                   <span>Next Screen</span>
                   <i data-lucide="chevron-right" style="width: 16px; height: 16px;"></i>
                 </button>
+                <div class="screen-dot-pills" id="wfDotPills"></div>
                 <span class="siding-screen-counter" id="wfCounter">Screen 1 of 8</span>
               </div>
             </div>
           </div>
-
-          <!-- Wireframe Thumbnails Strip (All 8 Real Screens) -->
-          <div class="wf-thumbnails-grid">
-            <div class="wf-thumb-card is-active-wf" onclick="switchWf(0)">
-              <img src="etcp-wf-01-home.jpg" alt="01: Home" class="wf-thumb-img">
-              <span class="wf-thumb-badge">01: Home</span>
-            </div>
-            <div class="wf-thumb-card" onclick="switchWf(1)">
-              <img src="etcp-wf-02-explore.jpg" alt="02: Explore" class="wf-thumb-img">
-              <span class="wf-thumb-badge">02: Explore</span>
-            </div>
-            <div class="wf-thumb-card" onclick="switchWf(2)">
-              <img src="etcp-wf-03-saved.jpg" alt="03: Saved" class="wf-thumb-img">
-              <span class="wf-thumb-badge">03: Saved</span>
-            </div>
-            <div class="wf-thumb-card" onclick="switchWf(3)">
-              <img src="etcp-wf-05-details.jpg" alt="04: Details" class="wf-thumb-img">
-              <span class="wf-thumb-badge">04: Details</span>
-            </div>
-            <div class="wf-thumb-card" onclick="switchWf(4)">
-              <img src="etcp-wf-06-booking.jpg" alt="05: Booking" class="wf-thumb-img">
-              <span class="wf-thumb-badge">05: Booking</span>
-            </div>
-            <div class="wf-thumb-card" onclick="switchWf(5)">
-              <img src="etcp-wf-07-confirmed.jpg" alt="06: Confirmed" class="wf-thumb-img">
-              <span class="wf-thumb-badge">06: Confirmed</span>
-            </div>
-            <div class="wf-thumb-card" onclick="switchWf(6)">
-              <img src="etcp-wf-08-route.jpg" alt="07: Route" class="wf-thumb-img">
-              <span class="wf-thumb-badge">07: Route</span>
-            </div>
-            <div class="wf-thumb-card" onclick="switchWf(7)">
-              <img src="etcp-wf-09-profile.jpg" alt="08: Profile" class="wf-thumb-img">
-              <span class="wf-thumb-badge">08: Profile</span>
-            </div>
-          </div>
         </div>
-
 
         <!-- ====================================================================
              2. DOWN BLOCK: PROTOTYPES (Matches User Sketch)
@@ -885,7 +885,7 @@
         <div class="showcase-block-card prototype-border">
           <div class="block-header-bar">
             <div class="block-tag proto-color">
-              <i data-lucide="play-circle"></i>
+              <i data-lucide="layers"></i>
               <span>Down Section &bull; High-Fidelity Interactive Prototypes (14 Full Screens)</span>
             </div>
             <span class="block-hint">Side-by-side inspection with interactive prototype navigation</span>
@@ -893,19 +893,20 @@
 
           <!-- Side-by-Side Showcase Stage ("Siding One") -->
           <div class="siding-showcase-stage proto-theme">
-            <!-- Left: Curved Mobile Phone Device Frame with Floating Overlap Arrows -->
+            <!-- Left: Curved Mobile Phone Device Frame with Floating Bezel Arrows -->
             <div class="siding-device-wrap">
-              <div class="siding-phone-bezel">
-                <img id="mainProtoImg" src="etcp-proto-06-home.png" alt="Eco Tourism Prototype Screen 06" class="siding-screen-img">
+              <button class="proto-bezel-arrow bezel-arrow-prev" onclick="prevProto()" aria-label="Previous Prototype Screen" title="Previous Screen">
+                <i data-lucide="chevron-left"></i>
+              </button>
 
-                <!-- Floating Navigation Arrows Directly Overlapping Prototype Screen -->
-                <button class="proto-bezel-arrow bezel-arrow-prev" onclick="prevProto()" aria-label="Previous Prototype Screen" title="Previous Screen">
-                  <i data-lucide="chevron-left"></i>
-                </button>
-                <button class="proto-bezel-arrow bezel-arrow-next" onclick="nextProto()" aria-label="Next Prototype Screen" title="Next Screen">
-                  <i data-lucide="chevron-right"></i>
-                </button>
+              <div class="siding-phone-bezel">
+                <div class="siding-notch"><div class="siding-camera-lens"></div></div>
+                <img id="mainProtoImg" src="etcp-proto-06-home.png" alt="Eco Tourism Prototype Screen 06" class="siding-screen-img">
               </div>
+
+              <button class="proto-bezel-arrow bezel-arrow-next" onclick="nextProto()" aria-label="Next Prototype Screen" title="Next Screen">
+                <i data-lucide="chevron-right"></i>
+              </button>
             </div>
 
             <!-- Right: Rich UX Annotations & Inspector Panel -->
@@ -957,72 +958,12 @@
                   <span>Next Screen</span>
                   <i data-lucide="chevron-right" style="width: 16px; height: 16px;"></i>
                 </button>
+                <div class="screen-dot-pills" id="protoDotPills"></div>
                 <span class="siding-screen-counter" id="protoCounter">Screen 6 of 14</span>
               </div>
             </div>
           </div>
-
-          <!-- Prototype Thumbnails Strip (All 14 Screens) -->
-          <div class="wf-thumbnails-grid" id="protoThumbnailsGrid" style="grid-template-columns: repeat(7, 1fr);">
-            <div class="wf-thumb-card" onclick="switchProto(0)">
-              <img src="etcp-proto-01-splash.png" alt="01: Splash" class="wf-thumb-img">
-              <span class="wf-thumb-badge">01: Splash</span>
-            </div>
-            <div class="wf-thumb-card" onclick="switchProto(1)">
-              <img src="etcp-proto-02-login.png" alt="02: Login" class="wf-thumb-img">
-              <span class="wf-thumb-badge">02: Login</span>
-            </div>
-            <div class="wf-thumb-card" onclick="switchProto(2)">
-              <img src="etcp-proto-03-register.png" alt="03: Register" class="wf-thumb-img">
-              <span class="wf-thumb-badge">03: Register</span>
-            </div>
-            <div class="wf-thumb-card" onclick="switchProto(3)">
-              <img src="etcp-proto-04-verify-email.png" alt="04: OTP Email" class="wf-thumb-img">
-              <span class="wf-thumb-badge">04: OTP Email</span>
-            </div>
-            <div class="wf-thumb-card" onclick="switchProto(4)">
-              <img src="etcp-proto-05-verify-phone.png" alt="05: OTP Phone" class="wf-thumb-img">
-              <span class="wf-thumb-badge">05: OTP Phone</span>
-            </div>
-            <div class="wf-thumb-card is-active-proto" onclick="switchProto(5)">
-              <img src="etcp-proto-06-home.png" alt="06: Home" class="wf-thumb-img">
-              <span class="wf-thumb-badge">06: Home</span>
-            </div>
-            <div class="wf-thumb-card" onclick="switchProto(6)">
-              <img src="etcp-proto-07-explore.png" alt="07: Explore" class="wf-thumb-img">
-              <span class="wf-thumb-badge">07: Explore</span>
-            </div>
-            <div class="wf-thumb-card" onclick="switchProto(7)">
-              <img src="etcp-proto-08-saved.png" alt="08: Saved" class="wf-thumb-img">
-              <span class="wf-thumb-badge">08: Saved</span>
-            </div>
-            <div class="wf-thumb-card" onclick="switchProto(8)">
-              <img src="etcp-proto-09-trips.png" alt="09: Trips" class="wf-thumb-img">
-              <span class="wf-thumb-badge">09: Trips</span>
-            </div>
-            <div class="wf-thumb-card" onclick="switchProto(9)">
-              <img src="etcp-proto-10-details.png" alt="10: Details" class="wf-thumb-img">
-              <span class="wf-thumb-badge">10: Details</span>
-            </div>
-            <div class="wf-thumb-card" onclick="switchProto(10)">
-              <img src="etcp-proto-11-booking.png" alt="11: Booking" class="wf-thumb-img">
-              <span class="wf-thumb-badge">11: Booking</span>
-            </div>
-            <div class="wf-thumb-card" onclick="switchProto(11)">
-              <img src="etcp-proto-12-confirmed.png" alt="12: Confirmed" class="wf-thumb-img">
-              <span class="wf-thumb-badge">12: Confirmed</span>
-            </div>
-            <div class="wf-thumb-card" onclick="switchProto(12)">
-              <img src="etcp-proto-13-route.png" alt="13: Route" class="wf-thumb-img">
-              <span class="wf-thumb-badge">13: Route</span>
-            </div>
-            <div class="wf-thumb-card" onclick="switchProto(13)">
-              <img src="etcp-proto-14-profile.png" alt="14: Profile" class="wf-thumb-img">
-              <span class="wf-thumb-badge">14: Profile</span>
-            </div>
-          </div>
         </div>
-
 
         <!-- ====================================================================
              3. COLOR PLATES (Matches Sketch: Located below Prototypes)
@@ -1288,6 +1229,8 @@
         cards.forEach((c, i) => {
           c.classList.toggle('is-active-wf', i === idx);
         });
+        const wfDots = document.querySelectorAll('#wfDotPills .screen-dot-pill');
+        wfDots.forEach((d, i) => d.classList.toggle('active', i === idx));
       }, 140);
     }
 
@@ -1517,6 +1460,8 @@
         cards.forEach((c, i) => {
           c.classList.toggle('is-active-proto', i === idx);
         });
+        const protoDots = document.querySelectorAll('#protoDotPills .screen-dot-pill');
+        protoDots.forEach((d, i) => d.classList.toggle('active', i === idx));
       }, 140);
     }
 
@@ -1564,6 +1509,48 @@
         el.addEventListener('mouseleave', () => cursor.classList.remove('hovering'));
       });
     })();
+
+    // Initialize Dot Pills for Wireframes
+    function initWfDots() {
+      const container = document.getElementById('wfDotPills');
+      if (!container) return;
+      container.innerHTML = '';
+      wfData.forEach((_, i) => {
+        const dot = document.createElement('button');
+        dot.className = 'screen-dot-pill' + (i === currentWfIdx ? ' active' : '');
+        dot.setAttribute('aria-label', `Wireframe Screen ${i + 1}`);
+        dot.onclick = () => switchWf(i);
+        container.appendChild(dot);
+      });
+    }
+
+    // Initialize Dot Pills for Prototypes
+    function initProtoDots() {
+      const container = document.getElementById('protoDotPills');
+      if (!container) return;
+      container.innerHTML = '';
+      protoData.forEach((_, i) => {
+        const dot = document.createElement('button');
+        dot.className = 'screen-dot-pill' + (i === currentProtoIdx ? ' active' : '');
+        dot.setAttribute('aria-label', `Prototype Screen ${i + 1}`);
+        dot.onclick = () => switchProto(i);
+        container.appendChild(dot);
+      });
+    }
+
+    // Update WF dots on screen change
+    const originalSwitchWf = switchWf;
+
+
+    // Initialize interactive dot pills on load
+    document.addEventListener('DOMContentLoaded', () => {
+      initWfDots();
+      initProtoDots();
+    });
+    // In case DOM is already ready:
+    initWfDots();
+    initProtoDots();
+
   </script>
 </body>
 </html>
